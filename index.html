@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNO Card Customizer 💕 - Saint-Valentin Edition</title>
+  <meta name="description"
+    content="Personnalisez vos cartes UNO avec vos photos de couple pour un cadeau Saint-Valentin unique" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Dancing+Script:wght@700&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+</head>
+
+<body>
+  <!-- Floating hearts background -->
+  <div id="hearts-bg"></div>
+
+  <!-- Header -->
+  <header id="app-header">
+    <div class="header-content">
+      <h1><span class="heart-icon">♥</span> UNO <span class="accent">Personnalisé</span></h1>
+      <p class="subtitle">Crée ton jeu unique avec vos plus beaux souvenirs</p>
+    </div>
+  </header>
+
+  <!-- Main App -->
+  <main id="app">
+    <!-- Toolbar -->
+    <section id="toolbar">
+      <div class="toolbar-left">
+        <div class="tab-group" id="color-tabs">
+          <button class="tab active" data-color="all">
+            <span class="tab-icon">🎴</span> Toutes
+          </button>
+          <button class="tab" data-color="red">
+            <span class="color-dot" style="background:#ED1C24"></span> Rouge
+          </button>
+          <button class="tab" data-color="yellow">
+            <span class="color-dot" style="background:#FFD700"></span> Jaune
+          </button>
+          <button class="tab" data-color="green">
+            <span class="color-dot" style="background:#00A651"></span> Vert
+          </button>
+          <button class="tab" data-color="blue">
+            <span class="color-dot" style="background:#0072BC"></span> Bleu
+          </button>
+          <button class="tab" data-color="wild">
+            <span class="tab-icon">🌈</span> Spéciales
+          </button>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <div class="back-config">
+          <label for="back-text">Texte du verso :</label>
+          <input type="text" id="back-text" value="UNO" maxlength="10" placeholder="UNO" />
+        </div>
+        <button id="autofill-btn" class="btn-secondary">
+          <span class="btn-icon">⚡</span> Auto-remplir
+        </button>
+        <button id="export-btn" class="btn-export">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Exporter PDF
+        </button>
+      </div>
+    </section>
+
+    <!-- Progress bar -->
+    <section id="progress-section">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <span class="progress-text" id="progress-text">0 / 108 photos ajoutées</span>
+    </section>
+
+    <!-- Drop zone hint -->
+    <div id="global-drop-hint" class="drop-hint hidden">
+      <div class="drop-hint-content">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+        <p>Dépose ta photo ici !</p>
+      </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <section id="cards-grid" class="cards-grid"></section>
+  </main>
+
+  <!-- Export loading overlay -->
+  <div id="export-overlay" class="export-overlay hidden">
+    <div class="export-modal">
+      <div class="spinner"></div>
+      <p>Génération du PDF en cours...</p>
+      <p class="export-sub">Cela peut prendre quelques secondes</p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
